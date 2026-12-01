@@ -9,7 +9,7 @@ on:
 
 jobs:
   pyiron:
-    uses: pyiron-dev/actions/.github/workflows/push-pull.yml@actions-4.0.10
+    uses: pyiron-dev/actions/.github/workflows/push-pull.yml@actions-4.3.1
     secrets: inherit
     with:
       do-coveralls: false
