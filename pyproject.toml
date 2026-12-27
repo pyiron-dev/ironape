@@ -2,7 +2,6 @@
 requires = [
     "hatchling==1.33.0",
     "hatch-vcs==0.5.0",
-    "numpy",
 ]
 build-backend = "hatchling.build"
 
@@ -17,17 +16,21 @@ classifiers = [
     "Topic :: Scientific/Engineering",
     "License :: OSI Approved :: BSD License",
     "Intended Audience :: Science/Research",
-    "Operating System :: OS Independent",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "numpy==2.4.6"
+    "cwl-utils==0.47",
+    "rdflib==7.6.0",
+    "pydantic==2.12.0",
+    "semantikon==1.4.4"
 ]
 dynamic = [ "version",]
 authors = [
-    { name = "Lorem Ipsum", email = "lorem@ipsum.com" },
+    { name = "Sam Waseda", email = "waseda@mpi-susmat.de" },
 ]
 
 [project.license]
