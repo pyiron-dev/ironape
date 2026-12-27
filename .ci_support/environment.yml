@@ -5,3 +5,7 @@ dependencies:
 - hatch-vcs =0.5.0
 - numpy =2.4.6
 - python >=3.11,<3.14
+- cwltool =3.3.20261106131234
+- rdflib =7.6.0
+- pydantic =2.14.3
+- semantikon =1.4.4

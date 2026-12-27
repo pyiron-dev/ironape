@@ -24,6 +24,11 @@ classifiers = [
 ]
 dependencies = [
     "numpy==2.4.6"
+    "cwl-utils",
+    "rdflib",
+    "pydantic>=2",
+    "semantikon>=1.4.0",
+
 ]
 dynamic = [ "version",]
 authors = [
