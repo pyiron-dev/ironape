@@ -23,8 +23,8 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "cwl-utils",
-    "rdflib",
+    "cwl-utils==0.47",
+    "rdflib==7.6.0",
     "pydantic>=2",
     "semantikon>=1.4.0"
 ]
