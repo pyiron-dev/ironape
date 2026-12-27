@@ -20,6 +20,7 @@ jobs:
       python-version-alt2: '3.11'
       python-version-alt1: '3.12'
       python-version: '3.13'
+      runner-alt1: 'exclude' # No windows tests
       # Test lower bounds:
       alternate-tests-env-files: .ci_support/lower-bounds.yml
       alternate-tests-python-version: '3.11'
