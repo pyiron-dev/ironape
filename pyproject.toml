@@ -25,8 +25,8 @@ classifiers = [
 dependencies = [
     "cwl-utils==0.47",
     "rdflib==7.6.0",
-    "pydantic>=2",
-    "semantikon>=1.4.0"
+    "pydantic==2.12.0",
+    "semantikon==1.4.4"
 ]
 dynamic = [ "version",]
 authors = [
