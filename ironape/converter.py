@@ -2,7 +2,7 @@ import json
 from typing import Any, cast
 
 from cwl_utils import parser
-from rdflib import OWL, RDF, RDFS, Graph, URIRef
+from rdflib import OWL, RDF, RDFS, Graph, Literal, URIRef
 from rdflib.namespace import split_uri
 from semantikon import cwl, ontology
 from semantikon import ontology as onto  # external semantikon package
@@ -68,7 +68,8 @@ def process_io_query(graph: Graph, software: Any) -> tuple[list, list, bool]:
     """Process the IO query for a given software."""
     inputs, outputs = [], []
     no_uri = False
-    for io_entry in graph.query(io_query, initBindings={"software": software}):
+    for row in graph.query(io_query, initBindings={"software": software}):
+        io_entry = cast(tuple[Any, Literal, URIRef | None, Literal | None], row)
         is_input = io_entry[3].toPython() if io_entry[3] is not None else False
         if io_entry[2] is not None:
             io = [io_entry[1].toPython(), io_entry[2]]
@@ -210,7 +211,8 @@ def knowledge_graph_to_ape(graph: Graph) -> tuple[list[dict[str, Any]], Graph]:
     g_onto = initialize_ontology()
     all_data = []
 
-    for entry in graph.query(node_query):
+    for row in graph.query(node_query):
+        entry = cast(tuple[Any, Literal, Literal, URIRef | None], row)
         inputs, outputs, no_uri = process_io_query(graph, entry[0])
         if not no_uri:
             uri = onto.BASE[entry[1].toPython()] if entry[3] is None else entry[3]
