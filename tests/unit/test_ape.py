@@ -7,7 +7,7 @@ from rdflib import Namespace
 from semantikon import ontology as onto
 from semantikon.metadata import meta
 
-from ironape.run import cwl_to_flowrep
+from ironape.run import _convert_to_ape_io, cwl_to_flowrep
 
 EX = Namespace("http://pyiron.org/ontology/")
 
@@ -30,6 +30,15 @@ def get_kinetic_energy(
 
 
 class TestAPE(unittest.TestCase):
+    def test_convert_to_ape_io(self):
+        self.assertEqual(_convert_to_ape_io("Distance"), [{"Type": ["Distance"]}])
+        self.assertEqual(
+            _convert_to_ape_io(("A", "B")), [{"Type": ["A"]}, {"Type": ["B"]}]
+        )
+        self.assertEqual(_convert_to_ape_io({"A"}), [{"Type": ["A"]}])
+        self.assertEqual(_convert_to_ape_io([]), [])
+        self.assertEqual(_convert_to_ape_io(({"Type": ["A"]},)), [{"Type": ["A"]}])
+
     def test_full_run(self):
         g = onto.function_to_knowledge_graph(get_speed)
         g += onto.function_to_knowledge_graph(get_kinetic_energy)

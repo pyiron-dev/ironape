@@ -7,10 +7,12 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
+from typing import cast
 
 import networkx as nx
 import rdflib
 from cwl_utils import parser
+from flowrep.api.schemas import WorkflowRecipe  # type: ignore[import-untyped]
 from rdflib import Graph
 from semantikon import ontology
 from semantikon.cwl import save_cwl_file
@@ -25,11 +27,12 @@ from ironape.config import Config
 from ironape.converter import knowledge_graph_to_ape, knowledge_graph_to_cwl
 
 
-def _convert_to_ape_io(args: list | tuple | set | str) -> list[str]:
+def _convert_to_ape_io(args: list | tuple | set | str) -> list[dict[str, list[str]]]:
     if not isinstance(args, list | tuple | set):
         args = [args]
-    if isinstance(args[0], dict):
-        return args
+    args = list(args)
+    if args and isinstance(args[0], dict):
+        return cast(list[dict[str, list[str]]], args)
     return [{"Type": [str(arg)]} for arg in args]
 
 
@@ -40,7 +43,7 @@ def run_ape(
     executable_path: str | None = None,
     executable: str = "APE-2.6.0-executable.jar",
     working_directory: str | None = None,
-) -> list:
+) -> list[WorkflowRecipe]:
     """
     Run the APE tool with the given knowledge graph, inputs, and outputs.
 
@@ -62,7 +65,9 @@ def run_ape(
     all_data, g_onto = knowledge_graph_to_ape(graph)
 
     if working_directory is None:
-        dir_context = tempfile.TemporaryDirectory()
+        dir_context: contextlib.AbstractContextManager[str] = (
+            tempfile.TemporaryDirectory()
+        )
     else:
         os.makedirs(working_directory, exist_ok=True)
         dir_context = contextlib.nullcontext(os.path.abspath(working_directory))
@@ -96,7 +101,7 @@ def run_ape(
             text=True,
             cwd=temp_dir,
         )
-        recipes = []
+        recipes: list[WorkflowRecipe] = []
         for ii in itertools.count():
             file_name = os.path.join(
                 temp_dir, "CWL", f"candidate_workflow_{ii + 1}.cwl"
@@ -313,10 +318,10 @@ def _terminal_relabeling(G: nx.DiGraph, root: Node) -> dict:
     return mapping
 
 
-def cwl_to_flowrep(file_name: str, g: Graph) -> None:
+def cwl_to_flowrep(file_name: str, g: Graph) -> WorkflowRecipe:
     function_dict = {}
     for f_node in g.subjects(rdflib.RDF.type, ontology.SNS.workflow_function):
-        tool = knowledge_graph_to_cwl(g, f_node)
+        tool = knowledge_graph_to_cwl(g, cast(rdflib.URIRef, f_node))
         function_id = _get_function_name(g, f_node)
         save_cwl_file(tool, str(Path(file_name).parent / f"{function_id}.cwl"))
         function_dict[function_id] = f_node
