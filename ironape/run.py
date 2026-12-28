@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import contextlib
 import importlib
 import itertools
@@ -9,11 +7,12 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import TYPE_CHECKING, cast
+from typing import cast
 
 import networkx as nx
 import rdflib
 from cwl_utils import parser
+from flowrep.api.schemas import WorkflowRecipe  # type: ignore[import-untyped]
 from rdflib import Graph
 from semantikon import ontology
 from semantikon.cwl import save_cwl_file
@@ -26,10 +25,6 @@ from semantikon.kg_to_flowrep import (
 
 from ironape.config import Config
 from ironape.converter import knowledge_graph_to_ape, knowledge_graph_to_cwl
-
-if TYPE_CHECKING:
-    from flowrep.schemas import WorkflowRecipe  # type: ignore[import-untyped]
-
 
 def _convert_to_ape_io(args: list | tuple | set | str) -> list[dict[str, list[str]]]:
     if not isinstance(args, list | tuple | set):
