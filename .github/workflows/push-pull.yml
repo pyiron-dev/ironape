@@ -16,6 +16,7 @@ jobs:
       do-codecov: true
       do-mypy: true
       do-commit-updated-env: false
+      mypy-env-files: .ci_support/environment.yml
       # The test matrix supports up to four python versions
       python-version-alt3: 'exclude'
       python-version-alt2: '3.11'
