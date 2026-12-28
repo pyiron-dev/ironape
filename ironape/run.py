@@ -26,6 +26,7 @@ from semantikon.kg_to_flowrep import (
 from ironape.config import Config
 from ironape.converter import knowledge_graph_to_ape, knowledge_graph_to_cwl
 
+
 def _convert_to_ape_io(args: list | tuple | set | str) -> list[dict[str, list[str]]]:
     if not isinstance(args, list | tuple | set):
         args = [args]
@@ -64,7 +65,9 @@ def run_ape(
     all_data, g_onto = knowledge_graph_to_ape(graph)
 
     if working_directory is None:
-        dir_context: contextlib.AbstractContextManager[str] = tempfile.TemporaryDirectory()
+        dir_context: contextlib.AbstractContextManager[str] = (
+            tempfile.TemporaryDirectory()
+        )
     else:
         os.makedirs(working_directory, exist_ok=True)
         dir_context = contextlib.nullcontext(os.path.abspath(working_directory))
